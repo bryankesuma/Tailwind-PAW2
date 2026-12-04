@@ -8,15 +8,16 @@ const Navbar = () => {
         <div class="navbar bg-base-100 shadow-sm">
             <div class="navbar-start">
                 <div class="dropdown">
-                    <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+                    <div tabIndex="0" role="button" class="btn btn-ghost btn-circle">
                         <List />
                     </div>
                     <ul
-                        tabindex={-1}
+                        tabIndex={-1}
                         class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
                         <li><NavLink to="/">Homepage</NavLink></li>
                         <li><NavLink to="/about">About</NavLink></li>
                         <li><NavLink to="/register">Register</NavLink></li>
+                        <li><NavLink to="/login">Login</NavLink></li>
                     </ul>
                 </div>
             </div>

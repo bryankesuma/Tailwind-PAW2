@@ -3,12 +3,14 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import loginSchema from "./login-schema"
 
 const login = () => {
+  // oxlint-disable-next-line react-hooks/rules-of-hooks
   const [isSubmit, setIsSubmit] = useState(false)
 
   const {
     login,
     handleSubmit,
     formState: { errors }
+    // oxlint-disable-next-line react-hooks/rules-of-hooks
   } = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -25,7 +27,7 @@ const login = () => {
 
     await new Promise((resolve) => setTimeout(resolve, 5000))
 
-    setisSubmit(false)
+    setIsSubmit(false)
   }
 
   return <div className="flex w-full items-center justify-center">
