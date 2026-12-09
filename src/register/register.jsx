@@ -3,10 +3,12 @@ import { useForm } from "react-hook-form"
 import registerSchema from "./schemas/register-schema"
 import { useState } from "react"
 import http from "../utils/http"
+import { useNavigate } from "react-router-dom"
 
 const Register = () => {
     const [isSubmit, setIsSubmit] = useState(false)
 
+    const navigate = useNavigate();
     const {
         register,
         handleSubmit,
@@ -33,7 +35,12 @@ const Register = () => {
                 password: data.password
             })
 
-            console.log(response.data)
+            if (response.status === 201) {
+                console.log(response.data)
+
+                navigate("/login")
+            }
+
         } catch (error) {
             console.error(error)
 

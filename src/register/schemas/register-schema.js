@@ -1,3 +1,4 @@
+// oxlint-disable no-unused-vars
 import { email, z } from 'zod'
 
 const registerSchema = z.object({
