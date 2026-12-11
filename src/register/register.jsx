@@ -99,7 +99,7 @@ const Register = () => {
                     </label>
 
                     <button type="submit" className="btn btn-primary" disabled={isSubmit}>
-                        {isSubmit ? <span class="loading loading-spinner loading-sm"></span> : "Buat Akun"}
+                        {isSubmit ? <span className="loading loading-spinner loading-sm"></span> : "Buat Akun"}
                     </button>
                     <button type="reset" className="btn btn-primary">
                         Reset

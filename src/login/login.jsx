@@ -1,33 +1,49 @@
-import { useForm } from "react-hook-form/resolvers/zod"
 import { zodResolver } from "@hookform/resolvers/zod"
-import loginSchema from "./login-schema"
+import { useForm } from "react-hook-form"
+import loginSchema from "./login-schema,js"
+import { useState } from "react"
 
 const login = () => {
-  // oxlint-disable-next-line react-hooks/rules-of-hooks
   const [isSubmit, setIsSubmit] = useState(false)
 
   const {
-    login,
+    register,
     handleSubmit,
     formState: { errors }
-    // oxlint-disable-next-line react-hooks/rules-of-hooks
   } = useForm({
     resolver: zodResolver(loginSchema),
-    defaultValues: {
-      name: ' ',
-      email: ' ',
-      password: ' ',
-    },
   })
 
   const onSubmit = async (data) => {
     setIsSubmit(true)
 
-    console.log(data)
+    try {
+      const response = await http.post('/login', {
+        email: data.email,
+        password: data.password,
+      })
 
-    await new Promise((resolve) => setTimeout(resolve, 5000))
+      if (response.status === 200) {
+        localStorage.setItem("paw2-auth", response?.data?.data?.access_token)
+        localStorage.setItem("paw2-user", JSON.stringify(response?.data?.data?.user))
+        //paw2-user
 
-    setIsSubmit(false)
+        navigate('/home')
+      }
+
+      console.log(response.data)
+    } catch (error) {
+      const apiErrors = error.response?.data?.errors
+
+      if (apiErrors) {
+        for (const field in apiErrors) {
+          setError(field, { message: apiErrors[field] })
+        }
+        return
+      }
+    } finally {
+      setIsSubmit(false)
+    }
   }
 
   return <div className="flex w-full items-center justify-center">
@@ -57,7 +73,7 @@ const login = () => {
               type="email"
               placeholder="Masukkan email"
               className="input input-md"
-              {...login('email')} />
+              {...register('email')} />
           </label>
           <label className="floating-label">
             <span>Password</span>
@@ -65,11 +81,11 @@ const login = () => {
               type="password"
               placeholder="Masukkan password"
               className="input input-md"
-              {...login('password')} />
+              {...register('password')} />
           </label>
 
           <button type="submit" className="btn btn-primary" disabled={isSubmit}>
-            {isSubmit ? <span class="loading loading-spinner loading-sm"></span> : "Buat Akun"}
+            {isSubmit ? <span className="loading loading-spinner loading-sm"></span> : "Buat Akun"}
           </button>
           <button type="reset" className="btn btn-primary">
             Reset
