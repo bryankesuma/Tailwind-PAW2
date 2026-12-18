@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import registerSchema from "./schemas/register-schema"
 import { useState } from "react"
-import http from "../utils/http"
+import http from "../../utils/http"
 import { useNavigate } from "react-router-dom"
 
 const Register = () => {

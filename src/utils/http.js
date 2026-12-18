@@ -11,5 +11,18 @@ if (!result.success) {
 const http = axios.create({
   baseURL: 'http://localhost:3000/api',
 })
-s
+
+http.interceptors.request.use(
+  (config) => {
+    const token = localStorage.get('paw2-auth')
+
+    if (token) {
+      config.headers.Authorization = 'Bearer ${token}'
+    }
+
+    return config
+  }
+
+)
+
 export default http

@@ -2,14 +2,19 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import loginSchema from "./login-schema,js"
 import { useState } from "react"
+import { useNavigate } from "react-router"
+
+import http from '.../src/utils/http'
 
 const login = () => {
-  const [isSubmit, setIsSubmit] = useState(false)
+  const navigate = useNavigate()
 
+  const [isSubmit, setIsSubmit] = useState(false)
   const {
     register,
     handleSubmit,
-    formState: { errors }
+    setError,
+    formState: { errors },
   } = useForm({
     resolver: zodResolver(loginSchema),
   })
@@ -79,7 +84,7 @@ const login = () => {
             <span>Password</span>
             <input
               type="password"
-              placeholder="Masukkan password"
+              placeholder="Masukkan kata sandi"
               className="input input-md"
               {...register('password')} />
           </label>
