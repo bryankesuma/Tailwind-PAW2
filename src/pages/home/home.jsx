@@ -55,6 +55,15 @@ const Home = () => {
 
             <NavLink to="/about">GO TO ABOUT PAGE</NavLink>
 
+            {notice && (
+                <div
+                    role={notice.type === 'error' ? 'alert' : 'status'}
+                    className={`alert ${notice.type === 'error' ? 'alert' : 'alert-success'}`}
+                >
+                    <span>{notice.text}</span>
+                </div>
+            )}
+
             <div className="overflow-x-auto">
                 <table className="table table-zebra">
                     <caption className="mb-3 text-left font-semibold">Daftar Fakultas</caption>
@@ -79,8 +88,13 @@ const Home = () => {
                                     <button type="button" className="btn btn-primary btn-sm" disabled>
                                         Edit
                                     </button>
-                                    <button type="button" className="btn btn-secondary btn-sm" disabled>
-                                        Hapus
+                                    <button 
+                                        type="button" 
+                                        className="btn btn-secondary btn-sm" 
+                                        onClick={() => removeData(fakultas)} 
+                                        disabled={deletingId !== null}
+                                    >
+                                        {deletingId === fakultas._id ? 'Menghapus...' : 'Hapus'}
                                     </button>
                                 </td>
                             </tr>

@@ -1,4 +1,4 @@
-import { createBrowserRouter, redirect } from "react-router";
+import { createBrowserRouter, Navigate, redirect } from "react-router";
 import PublicLayout from "../layout/PublicLayout";
 import ProtectedLayout from "../layout/ProtectedLayout";
 import http from "../utils/http";
@@ -63,7 +63,9 @@ const router = createBrowserRouter([
                 lazy: async () => {
                     const module = await import("..pages/home/Home")
 
-                    return { Component: module.default }
+                    return { 
+                        Component: module.default 
+                    }
                 },
             },
         ],
@@ -75,18 +77,21 @@ const router = createBrowserRouter([
             {
                 index: "true",
                 lazy: async () => {
-                    const module = await import("..pages/login/login")
+                    const module = await import("..pages/login/Login")
 
                     return {
                         Component: module.default
                     }
                 }
             },
-
+            {
+                path: "/login",
+                element: <Navigate to ="/" replace />,
+            },
             {
                 path: "/about",
                 lazy: async () => {
-                    const module = await import("..pages/about/about")
+                    const module = await import("..pages/about/About")
 
                     return {
                         Component: module.default
@@ -96,7 +101,7 @@ const router = createBrowserRouter([
             {
                 path: "/register",
                 lazy: async () => {
-                    const module = await import("..pages/register/register")
+                    const module = await import("..pages/register/Register")
 
                     return {
                         Component: module.default
