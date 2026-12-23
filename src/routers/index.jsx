@@ -2,7 +2,12 @@ import { createBrowserRouter, redirect } from "react-router";
 import PublicLayout from "../layout/PublicLayout";
 import ProtectedLayout from "../layout/ProtectedLayout";
 import http from "../utils/http";
+import { da } from "zod/locales";
 
+function clearSession() {
+    localStorage.removeItem('paw2-auth')
+    localStorage.removeItem('paw2-user')
+}
 
 const router = createBrowserRouter([
     {
@@ -15,44 +20,62 @@ const router = createBrowserRouter([
                 throw redirect('/')
             }
 
-            const currentUser = localStorage.getItem('paw2-user')
+            const storedUser = localStorage.getItem('paw2-user')
+            let currentUser = null
 
+            try {
+                currentUser = storedUser ? JSON.parse(storedUser) : null
+            } catch {
+                clearSession()
+                throw redirect('/')
+            }
             return {
-                token,
-                currentUser: JSON.parse(currentUser)
+                token, currentUser
             }
         },
+        component: ProtectedLayout,
+        children: [
+            {
+                path: "/home",
+                loader: async () => {
+                    if (!localStorage.getItem('paw2-auth')) {
+                        throw redirect('/')
+                    }
 
+                    try {
+                        const response = await http.get('/fakultas')
+                        const data = response.data.data
+
+                        if (!Array.isArray(data?.items)) {
+                            throw new Error('Format response fakultas harus memiliki data.items berupa array.')
+                        }
+
+                        return data
+                    } catch (error) {
+                        if (error.response?.status === 401) {
+                            clearSession()
+                            throw redirect('/')
+                        }
+
+                        throw error
+                    }
+                },
+                lazy: async () => {
+                    const module = await import("..pages/home/Home")
+
+                    return { Component: module.default }
+                },
+            },
+        ],
+    },
+    {
+        path: "/",
         Component: PublicLayout,
         children: [
             {
-                path: "/",
-                component: ProtectedLayout,
-                children: [
-                    {
-                        path: "/home",
-                        loader: async () => {
-                            const response = await http.get('/fakultas')
-
-                            console.log(response.data)
-
-                            return response.data.data
-                        },
-
-                        lazy: async () => {
-                            const module = await import("..pages/home/Home")
-
-                            return {
-                                Component: module.default
-                            }
-                        }
-                    },
-                ]
-            },
-            {
                 index: "true",
                 lazy: async () => {
-                    const module = await import("..pages/login/Login")
+                    const module = await import("..pages/login/login")
 
                     return {
                         Component: module.default

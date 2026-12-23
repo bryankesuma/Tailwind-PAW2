@@ -13,7 +13,7 @@ const Register = () => {
         register,
         handleSubmit,
         setError,
-        formState: { errors }
+        formState: { errors, isSubmitting }
     } = useForm({
         resolver: zodResolver(registerSchema),
         defaultValues: {
